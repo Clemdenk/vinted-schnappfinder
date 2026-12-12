@@ -1,0 +1,20 @@
+{
+  "name": "Vinted Schnappfinder",
+  "short_name": "Schnappfinder",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3f8",
+  "theme_color": "#593b75",
+  "description": "Angebote sammeln und Preisvorteile vergleichen",
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

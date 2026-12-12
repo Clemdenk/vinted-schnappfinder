@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#593b75"><link rel="manifest" href="./manifest.webmanifest">
+<title>Vinted Schnappfinder</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#211d26;background:#f6f3f8}*{box-sizing:border-box}body{margin:0}header{background:#593b75;color:white;padding:22px 18px 18px}h1{font-size:1.35rem;margin:0 0 5px}header p{margin:0;color:#e9def1;font-size:.92rem}main{max-width:760px;margin:auto;padding:16px}.card{background:white;border:1px solid #e8e1ed;border-radius:16px;padding:15px;margin:0 0 14px;box-shadow:0 2px 8px #2b17300a}h2{font-size:1.05rem;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;font-size:.82rem;color:#625b68;margin:0 0 5px}input,select{width:100%;padding:11px;border:1px solid #d8cfdf;border-radius:10px;font:inherit;background:white;color:#211d26}.full{grid-column:1/-1}button{border:0;border-radius:10px;padding:11px 14px;font:600 .94rem system-ui;cursor:pointer}.primary{background:#593b75;color:white;width:100%;margin-top:12px}.secondary{background:#eee8f3;color:#4b3261}.small{font-size:.78rem;color:#6d6572;line-height:1.45}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f4eff7;border-radius:12px;padding:10px}.stat b{display:block;font-size:1.2rem}.stat span{font-size:.75rem;color:#655c6b}.item{border:1px solid #e9e3ed;border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:7px}.itemtop{display:flex;justify-content:space-between;gap:10px}.item h3{margin:0;font-size:.98rem}.price{font-weight:750;font-size:1.1rem}.tag{display:inline-block;background:#e6f5eb;color:#176b37;border-radius:30px;padding:4px 8px;font-size:.76rem;font-weight:650}.tag.mid{background:#fff2d8;color:#815500}.tag.low{background:#eee9f2;color:#62586b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions a{color:#593b75;font-weight:650;text-decoration:none;padding:8px 0}.actions button{padding:8px 10px;font-size:.82rem}.empty{color:#766d7b;text-align:center;padding:18px 5px}.notice{background:#f0eaf5;border-radius:12px;padding:12px;margin-bottom:12px;font-size:.88rem;line-height:1.45}@media(max-width:440px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><h1>Vinted Schnappfinder</h1><p>Angebote sammeln und Preisvorteile vergleichen</p></header>
+<main>
+<div id="sharedNotice" class="notice" hidden><b>Geteilter Vinted-Link übernommen.</b><br>Prüfe Marke und Titel, ergänze den Gesamtpreis und speichere das Angebot.</div>
+<section class="card"><h2>Dein Überblick</h2><div class="stats"><div class="stat"><b id="count">0</b><span>gespeichert</span></div><div class="stat"><b id="topcount">0</b><span>Top-Schnäppchen</span></div><div class="stat"><b id="avg">–</b><span>Ø Ersparnis</span></div></div><p class="small">Die App liest Vinted nicht automatisch aus. Du kannst einen Artikel über die Android-Teilen-Funktion an diese App senden. Daten bleiben lokal auf diesem Gerät.</p></section>
+<section class="card"><h2>Angebot hinzufügen</h2><div class="grid">
+<div><label for="brand">Marke</label><select id="brand"><option>Vertbaudet</option><option>Petit Bateau</option><option>Tonies</option><option>Major Tom</option><option>Andere</option></select></div>
+<div><label for="category">Kategorie</label><select id="category"><option>Kleidung</option><option>Schuhe</option><option>Jacke</option><option>Spielzeug / Tonie</option><option>Zubehör</option><option>Sonstiges</option></select></div>
+<div class="full"><label for="title">Artikel / Titel</label><input id="title" placeholder="z. B. Winterjacke, Toniefigur ..."></div>
+<div><label for="total">Gesamtpreis inkl. Versand & Käuferschutz (€)</label><input id="total" type="number" min="0" step=".01" placeholder="z. B. 8,50"></div>
+<div><label for="reference">Vergleichspreis ähnlicher Artikel (€)</label><input id="reference" type="number" min="0" step=".01" placeholder="z. B. 18"></div>
+<div><label for="condition">Zustand</label><select id="condition"><option>Sehr gut</option><option>Neu mit Etikett</option><option>Neu ohne Etikett</option><option>Gut</option><option>Befriedigend</option></select></div>
+<div><label for="size">Größe (optional)</label><input id="size" placeholder="z. B. 116"></div>
+<div class="full"><label for="url">Vinted-Link</label><input id="url" type="url" placeholder="Wird beim Teilen möglichst automatisch übernommen"></div>
+</div><button class="primary" id="add">Angebot speichern</button><p class="small">Vergleiche möglichst gleiche Marke, Kategorie, Zustand und Größe. Der Vergleichspreis wird von dir eingetragen; es gibt keinen automatischen Zugriff auf Vinted-Marktdaten.</p></section>
+<section class="card"><div class="itemtop"><h2>Gespeicherte Angebote</h2><select id="sort" style="width:auto;padding:7px"><option value="saving">Beste Ersparnis</option><option value="new">Neueste zuerst</option><option value="price">Niedrigster Gesamtpreis</option></select></div><div id="items"><div class="empty">Noch keine Angebote gespeichert.</div></div></section>
+<section class="card"><h2>So teilst du einen Artikel</h2><ol class="small"><li>Anzeige in Vinted öffnen.</li><li>Auf das Teilen-Symbol tippen.</li><li>„Vinted Schnappfinder“ auswählen (nach Installation der Web-App).</li><li>Gesamtpreis inklusive Versand und Käuferschutz ergänzen und speichern.</li></ol><p class="small">Die Teilen-Auswahl erscheint erst, wenn die App über eine HTTPS-Adresse veröffentlicht und auf dem Startbildschirm installiert wurde. Bei manchen Vinted-Versionen wird nur der Link statt des Titels geteilt.</p></section>
+<section class="card"><h2>Bewertung</h2><p><span class="tag">Top-Schnäppchen</span> mindestens 50 % günstiger</p><p><span class="tag mid">Sehr interessant</span> 30–49 % günstiger</p><p><span class="tag low">Interessant</span> 15–29 % günstiger</p><p class="small">Berechnung anhand deines Vergleichspreises. Versand und Käuferschutz müssen im Gesamtpreis enthalten sein.</p></section>
+<footer class="small" style="padding:0 4px 24px">Privater Angebotsmanager. Keine automatische Suche, Überwachung oder Kaufabwicklung auf Vinted.</footer>
+</main>
+<script>
+const KEY='vinted-schnappfinder-v2';let entries=[];try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n);
+function saving(e){return e.reference>0?Math.round((1-e.total/e.reference)*100):null}
+function label(p){if(p===null)return ['Kein Vergleichswert','low'];if(p>=50)return ['Top-Schnäppchen',''];if(p>=30)return ['Sehr interessant','mid'];if(p>=15)return ['Interessant','low'];return ['Nahe am Vergleichspreis','low']}
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function render(){
+ $('count').textContent=entries.length;$('topcount').textContent=entries.filter(e=>saving(e)>=50).length;
+ const vals=entries.map(saving).filter(x=>x!==null);$('avg').textContent=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)+' %':'–';
+ const sorted=[...entries].sort((a,b)=>$('sort').value==='new'?b.created-a.created:$('sort').value==='price'?a.total-b.total:(saving(b)??-999)-(saving(a)??-999));
+ $('items').innerHTML='';if(!sorted.length){$('items').innerHTML='<div class="empty">Noch keine Angebote gespeichert.</div>';return}
+ sorted.forEach(e=>{const p=saving(e),[txt,cls]=label(p),div=document.createElement('article');div.className='item';
+ const top=document.createElement('div');top.className='itemtop';const left=document.createElement('div'),h=document.createElement('h3');h.textContent=e.title;left.append(h);
+ const meta=document.createElement('div');meta.className='small';meta.textContent=e.brand+' · '+e.category+(e.size?' · Gr. '+e.size:'')+' · '+e.condition;left.append(meta);
+ const price=document.createElement('div');price.className='price';price.textContent=money(e.total);top.append(left,price);div.append(top);
+ const badge=document.createElement('span');badge.className='tag '+cls;badge.textContent=p===null?txt:txt+' · '+p+' % günstiger';div.append(badge);
+ const detail=document.createElement('div');detail.className='small';detail.textContent='Vergleich: '+(e.reference?money(e.reference):'nicht angegeben')+' · '+new Date(e.created).toLocaleDateString('de-DE');div.append(detail);
+ const actions=document.createElement('div');actions.className='actions';if(e.url){const a=document.createElement('a');a.href=e.url;a.target='_blank';a.rel='noopener';a.textContent='In Vinted öffnen ↗';actions.append(a)}
+ const del=document.createElement('button');del.className='secondary';del.textContent='Löschen';del.onclick=()=>{entries=entries.filter(x=>x.id!==e.id);persist()};actions.append(del);div.append(actions);$('items').append(div);
+ })}
+$('add').onclick=()=>{const title=$('title').value.trim(),total=Number($('total').value),reference=Number($('reference').value||0),url=$('url').value.trim();
+ if(!title||!Number.isFinite(total)||total<=0){alert('Bitte Artikelname und gültigen Gesamtpreis eingeben.');return}
+ if(url&&!/^https:\/\/(www\.)?vinted\./i.test(url)){alert('Bitte einen gültigen Vinted-Link eingeben.');return}
+ entries.push({id:Date.now()+Math.random(),brand:$('brand').value,category:$('category').value,title,total,reference,condition:$('condition').value,size:$('size').value.trim(),url,created:Date.now()});
+ ['title','total','reference','size','url'].forEach(id=>$(id).value='');$('sharedNotice').hidden=true;persist()};
+$('sort').onchange=render;
+const params=new URLSearchParams(location.search),sharedUrl=params.get('url')||'',sharedText=params.get('text')||'',sharedTitle=params.get('title')||'';
+let candidate=sharedUrl||sharedText;
+const match=(candidate+' '+sharedTitle).match(/https?:\/\/(?:www\.)?vinted\.[^\s]+/i);
+if(match){$('url').value=match[0].replace(/[),.]+$/,'');$('sharedNotice').hidden=false}
+if(sharedTitle)$('title').value=sharedTitle;
+else if(sharedText&&!match)$('title').value=sharedText.slice(0,120);
+const blob=(sharedTitle+' '+sharedText).toLowerCase();
+if(blob.includes('petit bateau'))$('brand').value='Petit Bateau';
+else if(blob.includes('vertbaudet'))$('brand').value='Vertbaudet';
+else if(blob.includes('tonies')||blob.includes('tonie'))$('brand').value='Tonies';
+else if(blob.includes('major tom'))$('brand').value='Major Tom';
+if(location.search){history.replaceState({},'',location.pathname)}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script></body></html>
